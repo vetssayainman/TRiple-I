@@ -74,24 +74,24 @@ function autoResetAttendance() {
         timeZone: "Asia/Manila"
     });
 
-    const lastReset = localStorage.getItem("markLastReset");
+    const lastReset = localStorage.getItem("hebrewsLastReset");
 
     if (lastReset !== today) {
 
         let attendance =
             JSON.parse(localStorage.getItem("attendance")) || [];
 
-        // Remove Mark attendance only
+        // Remove Hebrews attendance only
         attendance = attendance.filter(student =>
-            student.choices?.trim().toLowerCase() !== "mark"
+            student.choices?.trim().toLowerCase() !== "hebrews"
         );
 
         localStorage.setItem("attendance", JSON.stringify(attendance));
 
         // Save reset date
-        localStorage.setItem("markLastReset", today);
+        localStorage.setItem("hebrewsLastReset", today);
 
-        console.log("Mark attendance automatically reset!");
+        console.log("Hebrews attendance automatically reset!");
 
         displayAttendance();
     }
