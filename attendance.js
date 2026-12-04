@@ -176,3 +176,4 @@ function resetBtn() {
 
     alert("Hebrews attendance has been reset!");
 }
+
