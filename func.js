@@ -1,9 +1,33 @@
+
 const togglebutton = document.getElementById('toggle_btn')
 const sidebar =  document.getElementById('sidebar')
 
-
 let students = JSON.parse(localStorage.getItem("students")) || [];
 let attendance = JSON.parse(localStorage.getItem("attendance")) || [];
+
+
+const morningSections = ["Mark",
+    "Hebrews",
+    "Romans",
+    "Matthew",
+    "Luke", 
+    "John", 
+    "Thomas", 
+    "James", 
+    "Peter", 
+    "Andrew"];
+const afternoonSections = ["Corinthians",
+    "Galatians",
+    "Ephesians",
+    "Philippians",
+    "Colossians",
+    "Nathanael",
+    "Philip",
+    "Simon",
+    "Nicodemus",
+    "Matthias"
+];
+
 
 document.getElementById("generatebtn").addEventListener('click', () => {
 
@@ -21,7 +45,6 @@ document.getElementById("generatebtn").addEventListener('click', () => {
 
     const qrData = `${section}|${name}`;
 
-
     new QRCode(qrdisplay, {
         text: qrData,
         width: 180,
@@ -29,7 +52,6 @@ document.getElementById("generatebtn").addEventListener('click', () => {
     });
 
     document.getElementById("qr-display").style.display = "block";
-
 
     document.getElementById("userinfo").textContent =
         `${name} - ${section}`;
@@ -97,10 +119,24 @@ function onScanSuccess(decodedText) {
     const now = new Date();
     const time = now.toLocaleTimeString();
 
-    // Check attendance status
+    
+    // Check attendance status based on section
+    let lateHour;
+
+    if (morningSections.some(s => s.toLowerCase() === section.toLowerCase())) {
+        lateHour = 7;
+    } 
+    else if (afternoonSections.some(s => s.toLowerCase() === section.toLowerCase())) {
+        lateHour = 13;
+    }
+    else {
+        alert("Section not recognized!");
+        return;
+    }
+
     let status;
 
-    if (now.getHours() >= 7) {
+    if (now.getHours() >= lateHour) {
         status = "Late";
     } else {
         status = "Present";
