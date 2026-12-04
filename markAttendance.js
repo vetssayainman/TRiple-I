@@ -100,9 +100,16 @@ function saveBtn() {
     const url = URL.createObjectURL(blob);
 
     const link = document.createElement("a");
+    const today = new Date();
+
+    const date = today.toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    });
 
     link.href = url;
-    link.download = "Mark_Attendance.csv";
+    link.download = `Mark_Attendance_${date}.csv`;
 
     document.body.appendChild(link);
     link.click();
