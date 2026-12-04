@@ -124,9 +124,17 @@ function saveBtn() {
 
     // Create download link
     const link = document.createElement("a");
+    const today = new Date();
+
+    const date = today.toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    });
+
 
     link.href = url;
-    link.download = "Hebrews_Attendance.csv";
+    link.download = `Hebrews_Attendance_${date}.csv`;
 
     document.body.appendChild(link);
     link.click();
@@ -168,4 +176,3 @@ function resetBtn() {
 
     alert("Hebrews attendance has been reset!");
 }
-
