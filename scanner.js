@@ -166,58 +166,6 @@ const html5QrScanner = new Html5QrcodeScanner(
 // Render scanner
 html5QrScanner.render(onScanSuccess, onScanError);
 
-// ===== QR IMAGE UPLOAD =====
-
-const qrImageFile = document.getElementById("qr-image-file");
-const submitQrImage = document.getElementById("submit-qr-image");
-
-submitQrImage.addEventListener("click", async function () {
-
-    console.log("Submit button clicked!");
-
-    const file = qrImageFile.files[0];
-
-    if (!file) {
-        showNotification(
-            "No Image Selected",
-            "Please select a QR code image.",
-            "warning"
-        );
-        return;
-    }
-
-    console.log("Selected image:", file.name);
-
-    const imageScanner = new Html5Qrcode("qr-image-reader");
-
-    try {
-
-        const decodedText = await imageScanner.scanFile(file, true);
-
-        console.log("QR DATA:", decodedText);
-
-        onScanSuccess(decodedText);
-
-    } catch (error) {
-
-        console.error("QR Image Error:", error);
-
-        showNotification(
-            "QR Code Not Found",
-            "Unable to read the QR code from this image.",
-            "error"
-        );
-
-    } finally {
-
-        await imageScanner.clear().catch(error => {
-            console.log("Scanner cleanup:", error);
-        });
-
-    }
-
-});
-
 
 // ===== SIDEBAR FUNCTIONS =====
 
@@ -243,5 +191,6 @@ function toggleSection(button){
         togglebutton.classList.toggle("rotate");
     }
 }
+
 
 
