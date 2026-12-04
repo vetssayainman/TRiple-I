@@ -53,6 +53,40 @@ function displayAttendance() {
 // Run the function
 displayAttendance();
 
+ // ===== AUTOMATIC MIDNIGHT RESET =====
+
+function autoResetAttendance() {
+
+    const today = new Date().toLocaleDateString("en-CA", {
+        timeZone: "Asia/Manila"
+    });
+
+    const lastReset = localStorage.getItem("markLastReset");
+
+    if (lastReset !== today) {
+
+        let attendance =
+            JSON.parse(localStorage.getItem("attendance")) || [];
+
+        // Remove Mark attendance only
+        attendance = attendance.filter(student =>
+            student.choices?.trim().toLowerCase() !== "mark"
+        );
+
+        localStorage.setItem("attendance", JSON.stringify(attendance));
+
+        // Save reset date
+        localStorage.setItem("markLastReset", today);
+
+        console.log("Mark attendance automatically reset!");
+
+        displayAttendance();
+    }
+}
+
+// Check immediately
+autoResetAttendance();
+
 // Update when another page saves attendance
 window.addEventListener("storage", function(event) {
     if (event.key === "attendance") {
