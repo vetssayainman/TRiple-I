@@ -34,7 +34,7 @@ a {
     justify-content: center;
     margin-top: 5px ;
     color: white;
-    font-size: 10px;
+    font-size: .8em;
    
 }
 
@@ -841,6 +841,155 @@ option {
     }
 }
 
+/* ===== ATTENDANCE CALENDAR ===== */
+
+.calendar-section {
+    margin-bottom: 10px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.calendar-header h3 {
+    color: #4ade80;
+    font-size: 20px;
+    font-family: "Asimovian", sans-serif;
+}
+
+.cal-nav-btn {
+    background-color: #202020;
+    color: #4ade80;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 200ms ease;
+}
+
+.cal-nav-btn:hover {
+    background-color: green;
+    color: white;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+
+.calendar-weekdays div {
+    color: #999;
+    font-size: 12px;
+    font-weight: 600;
+    padding-bottom: 6px;
+}
+
+.cal-day {
+    background-color: #202020;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 10px 4px;
+    font-size: 14px;
+    cursor: pointer;
+    position: relative;
+    transition: 200ms ease;
+}
+
+.cal-day.empty {
+    background: transparent;
+    border: none;
+    cursor: default;
+}
+
+.cal-day:not(.empty):hover {
+    background-color: #263b2d;
+    border-color: gold;
+    animation: expand  3s infinite ease-in;
+    
+}
+
+@keyframes expand{
+    50%{
+        transform: scale(.7);
+    }
+    0%, 100%{
+        transform: scale(1);
+    }
+
+}
+
+.cal-day.today {
+    border-color: #4ade80;
+    font-weight: bold;
+}
+
+.cal-day.selected {
+    background-color: green;
+    color: white;
+    border-color: #86efac;
+    animation: pinilinasiya 2s linear infinite, piniliulit 10s ease-in-out infinite;
+    border-radius: 100%;
+}
+
+@keyframes pinilinasiya{
+    from{
+        transform: rotate(0deg);
+    }
+    to{
+        transform: rotate(360deg);
+    }
+
+}
+
+@keyframes piniliulit {
+    0%, 100%{
+        scale: .5;
+    }
+
+    50%{
+        scale: .7;
+    }
+}
+
+
+/* Small green dot on days that have recorded attendance */
+.cal-day.has-data::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background-color: #4ade80;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.cal-day.selected.has-data::after {
+    background-color: white;
+}
+
+/* Download button labels */
+.command-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.btn-label {
+    font-size: 14px;
+    color: #86efac;
+}
+
 
 
 
@@ -861,6 +1010,7 @@ option {
 }
 
 @media (max-width : 800px) {
+    
     .brand{
         font-size:14px;
     }
@@ -913,9 +1063,10 @@ option {
     }
 
     #sidebar {
-        flex-grow: 1;
+        
         height: 60px;
         width: 100%;
+        justify-content: space-evenly;
         border-right: none;
         border-top: 1px solid grey;
         padding: 0;
@@ -940,6 +1091,7 @@ option {
         padding: 0;
         margin: 0;
         height: 100%;
+        justify-content: space-evenly;
 
         display: grid;
         grid-auto-columns: 60px;
