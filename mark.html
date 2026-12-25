@@ -94,7 +94,7 @@
             </li>
 
             <li>
-                <a href="create.html">
+                <a href="logIn.html"">
                     <img src="icons/create.svg">
                     <span>Add Person</span>
                 </a>
@@ -105,7 +105,11 @@
 
     </nav>
 
+    
+
     <main>
+
+        
 
         <div class="school">
 
@@ -116,13 +120,31 @@
             </div>
         </div>
 
+        <div class="attendance-section calendar-section">
+            <div class="calendar-header">
+                <button type="button" class="cal-nav-btn" id="prev-month">&lt;</button>
+                <h3 id="calendar-month-year">Month Year</h3>
+                <button type="button" class="cal-nav-btn" id="next-month">&gt;</button>
+            </div>
+            <div class="calendar-weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+            <div class="calendar-days" id="calendar-days"></div>
+        </div>
+
         
     <div class="attendance-section">
 
         <div class="attendance-header">
             <div class="name-section">
             <h2>Mark Attendance</h2>
-            <p>Student attendance records</p>
+            <p id="selected-date-label">Today's attendance records</p>
         </div>
 
         <span class="total-students" id="total-students">
@@ -150,20 +172,25 @@
 </div>
 
     <div class="save">
+            <div>
+                <button onclick="saveBtn()" class="command-btn" title="Download Selected Day">
+                    <img src="icons/dowload.svg">
+                    <span class="btn-label">Day</span>
+                </button>
+            </div>
 
-        <div>
-            <button onclick="saveBtn()" class="command-btn"> 
-                <img src="icons/dowload.svg">
-            </button>
-        </div>
+            <div>
+                <button onclick="downloadMonthBtn()" class="command-btn month-dl-btn" title="Download Monthly Excel">
+                    <img src="icons/dowload.svg">
+                    <span class="btn-label">Month</span>
+                </button>
+            </div>
 
-        <div >
-            <button onclick="resetBtn()" class="command-btn"> 
-                <img src="icons/reset.svg">
-            </button>
-        </div>
-    </div>
-
+            <div>
+                <button onclick="resetBtn()" class="command-btn" title="Reset Selected Day">
+                    <img src="icons/reset.svg">
+                </button>
+            </div>
 
         
     </main>
