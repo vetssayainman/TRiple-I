@@ -73,17 +73,26 @@ function onScanSuccess(decodedText) {
         return;
     }
 
-    // Prevent duplicate attendance
+    // Get Philippine date
+    const today = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Manila",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date());
+
+    // Prevent duplicate attendance in the SAME section on the SAME day
     const alreadyRecorded = attendance.some(
         student =>
-            student.name.toLowerCase() === name.trim().toLowerCase() &&
-            student.choices.toLowerCase() === choices.trim().toLowerCase()
+            student.name?.trim().toLowerCase() === name.trim().toLowerCase() &&
+            student.choices?.trim().toLowerCase() === choices.trim().toLowerCase() &&
+            student.date === today
     );
 
     if (alreadyRecorded) {
         showNotification(
             "Already Recorded",
-            name + "'s attendance has already been recorded.",
+            name + "'s attendance is already recorded in " + choices + ".",
             "warning"
         );
         return;
@@ -103,6 +112,7 @@ function onScanSuccess(decodedText) {
     attendance.push({
         choices: choices.trim(),
         name: name.trim(),
+        date: today,
         time: time,
         status: status
     });
@@ -191,6 +201,3 @@ function toggleSection(button){
         togglebutton.classList.toggle("rotate");
     }
 }
-
-
-
