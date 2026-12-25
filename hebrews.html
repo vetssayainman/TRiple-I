@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Hebrews Attendance">
+    <meta property="og:description" content="Attendance of Hebrews Student">
+    <meta property="og:image" content="https://vetssayainman.github.io/TRiple-I/element/SPCS.png">
+    <meta property="og:url" content="https://vetssayainman.github.io/TRiple-I/">
+    <meta property="og:type" content="website">
     <title>Hebrews Attendance</title>
     <link rel="stylesheet" href="color.css">
     <script src="func.js" defer></script>
@@ -56,7 +61,7 @@
                 <ul class="section">
                     <div>
                         <li><a href="#">Matthew</a></li>
-                        <li><a href="#">Mark</a></li>
+                        <li><a href="mark.html">Mark</a></li>
                         <li><a href="#">Luke</a></li>
                         <li><a href="#">John</a></li>
                         <li><a href="#">Romans</a></li>
@@ -89,7 +94,7 @@
             </li>
 
             <li>
-                <a href="create.html">
+                <a href="logIn.html"">
                     <img src="icons/create.svg">
                     <span>Add Person</span>
                 </a>
@@ -111,13 +116,31 @@
             </div>
         </div>
 
+        <div class="attendance-section calendar-section">
+            <div class="calendar-header">
+                <button type="button" class="cal-nav-btn" id="prev-month">&lt;</button>
+                <h3 id="calendar-month-year">Month Year</h3>
+                <button type="button" class="cal-nav-btn" id="next-month">&gt;</button>
+            </div>
+            <div class="calendar-weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+            <div class="calendar-days" id="calendar-days"></div>
+        </div>
+
         
     <div class="attendance-section">
 
         <div class="attendance-header">
             <div class="name-section">
             <h2>Hebrews Attendance</h2>
-            <p>Student attendance records</p>
+            <p id="selected-date-label">Today's attendance records</p>
         </div>
 
         <span class="total-students" id="total-students">
@@ -145,19 +168,25 @@
 </div>
 
     <div class="save">
+            <div>
+                <button onclick="saveBtn()" class="command-btn" title="Download Selected Day">
+                    <img src="icons/dowload.svg">
+                    <span class="btn-label">Day</span>
+                </button>
+            </div>
 
-        <div>
-            <button onclick="saveBtn()" class="command-btn"> 
-                <img src="icons/dowload.svg">
-            </button>
-        </div>
+            <div>
+                <button onclick="downloadMonthBtn()" class="command-btn month-dl-btn" title="Download Monthly Excel">
+                    <img src="icons/dowload.svg">
+                    <span class="btn-label">Month</span>
+                </button>
+            </div>
 
-        <div >
-            <button onclick="resetBtn()" class="command-btn"> 
-                <img src="icons/reset.svg">
-            </button>
-        </div>
-    </div>
+            <div>
+                <button onclick="resetBtn()" class="command-btn" title="Reset Selected Day">
+                    <img src="icons/reset.svg">
+                </button>
+            </div>
 
 
         
