@@ -21,51 +21,52 @@
 </head> 
 
 <body>
-    <nav id="sidebar">
+    
+        <nav id="sidebar">
 
-        <ul>
+            <ul>
 
-            <li class="name">
-                <span class="brand">Bengkong Gadz</span>
-                <button onclick="toggleSidebar()" class="minu" id="toggle_btn"><img class="ikon" src="icons/Menu.svg"></button>
-            </li>
+                <li class="name">
+                    <span class="brand">Bengkong Gadz</span>
+                    <button onclick="toggleSidebar()" class="minu" id="toggle_btn"><img class="ikon" src="icons/Menu.svg"></button>
+                </li>
 
-            <li class="active">
-                <a href="index.html">
-                    <img src="icons/home.svg.svg">
-                    <span>Home</span>
-                </a>
-            </li>
+                <li class="active">
+                    <a href="index.html">
+                        <img src="icons/home.svg.svg">
+                        <span>Home</span>
+                    </a>
+                </li>
 
-            <li>
-                <a href="dashboard.html">
-                    <img class="svg" src="icons/dashboard.svg.svg">
-                    <span>Dashboard</span>
-                </a>
-            </li>
+                <li>
+                    <a href="dashboard.html">
+                        <img class="svg" src="icons/dashboard.svg.svg">
+                        <span>Dashboard</span>
+                    </a>
+                </li>
 
-            <li>
-                <a href="qr.html">
-                    <img class="svg"  src="icons/scanner.svg">
-                    <span>QR Scanner</span>
-                </a>
-            </li>
-            
+                <li>
+                    <a href="qr.html">
+                        <img class="svg"  src="icons/scanner.svg">
+                        <span>QR Scanner</span>
+                    </a>
+                </li>
+                
 
-            <li class="scroll">
-                <button onclick="toggleSection(this)" class="dropdown_btn">
-                    <img src="icons/list.svg">
-                    <span>Attendace</span>
-                    <img class="svg" src="icons/dropdown.svg">
-                </button>
-                <ul class="section">
-                    <div>
+                <li class="scroll">
+                    <button onclick="toggleSection(this)" class="dropdown_btn">
+                        <img src="icons/list.svg">
+                        <span>Attendace</span>
+                        <img class="svg" src="icons/dropdown.svg">
+                    </button>
+                    <ul class="section">
+                        <div>
                         <li><a href="#">Matthew</a></li>
-                        <li><a href="mark.html">Mark</a></li>
+                        <li><a href="markLogin.html">Mark</a></li>
                         <li><a href="#">Luke</a></li>
                         <li><a href="#">John</a></li>
                         <li><a href="#">Romans</a></li>
-                        <li><a href="hebrews.html">Hebrews</a></li>
+                        <li><a href="hebrewsLogin.html">Hebrews</a></li>
                         <li><a href="#">Peter</a></li>
                         <li><a href="#">Corithians</a></li>
                         <li><a href="#">Galatian</a></li>
@@ -75,124 +76,122 @@
                         <li><a href="#">Andrew</a></li>
                         <li><a href="#">James</a></li>
                         <li><a href="#">Thomas</a></li>
-                        <li><a href="philip.html">Philip</a></li>
+                        <li><a href="philipLog.html">Philip</a></li>
                         <li><a href="#">Nathanael</a></li>
                         <li><a href="#">Simon</a></li>
                         <li><a href="#">Matthias</a></li>
                         <li><a href="#">Nicodemus</a></li>
-                        
                     </div>
-                    
-                </ul>
-            </li>
+                        
+                    </ul>
+                </li>
 
-            <li class="creator">
-                <a href="creator.html">
-                    <img src="icons/member.svg">
-                    <span>Group Member</span>
-                </a>
-            </li>
+                <li class="creator">
+                    <a href="creator.html">
+                        <img src="icons/member.svg">
+                        <span>Group Member</span>
+                    </a>
+                </li>
 
-            <li>
-                <a href="logIn.html"">
-                    <img src="icons/create.svg">
-                    <span>Add Person</span>
-                </a>
-            </li>
+                <li>
+                    <a href="logIn.html"">
+                        <img src="icons/create.svg">
+                        <span>Add Person</span>
+                    </a>
+                </li>
 
 
-        </ul>
+            </ul>
 
-    </nav>
+        </nav>
 
-    <main>
+        <main>
 
-        <div class="school">
+            <div class="school">
 
-            <img class="logo" src="element/SPCS.png">
-            <div class="pangalan">
-                <h1 id="spcs"><span>St. Paul Christian School</span></h1>
-                <p id="sub">Inquiries, Investigations, and Immersion</p>
+                <img class="logo" src="element/SPCS.png">
+                <div class="pangalan">
+                    <h1 id="spcs"><span>St. Paul Christian School</span></h1>
+                    <p id="sub">Inquiries, Investigations, and Immersion</p>
+                </div>
             </div>
-        </div>
 
-        <div class="attendance-section calendar-section">
-            <div class="calendar-header">
-                <button type="button" class="cal-nav-btn" id="prev-month">&lt;</button>
-                <h3 id="calendar-month-year">Month Year</h3>
-                <button type="button" class="cal-nav-btn" id="next-month">&gt;</button>
+            <div class="attendance-section calendar-section">
+                <div class="calendar-header">
+                    <button type="button" class="cal-nav-btn" id="prev-month">&lt;</button>
+                    <h3 id="calendar-month-year">Month Year</h3>
+                    <button type="button" class="cal-nav-btn" id="next-month">&gt;</button>
+                </div>
+                <div class="calendar-weekdays">
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                </div>
+                <div class="calendar-days" id="calendar-days"></div>
             </div>
-            <div class="calendar-weekdays">
-                <div>Sun</div>
-                <div>Mon</div>
-                <div>Tue</div>
-                <div>Wed</div>
-                <div>Thu</div>
-                <div>Fri</div>
-                <div>Sat</div>
+
+            
+            <div class="attendance-section">
+
+                <div class="attendance-header">
+                    <div class="name-section">
+                    <h2>Hebrews Attendance</h2>
+                    <p id="selected-date-label">Today's attendance records</p>
+                </div>
+
+                <span class="total-students" id="total-students">
+                    Total: 0
+                </span>
             </div>
-            <div class="calendar-days" id="calendar-days"></div>
-        </div>
+
+            <div class="table-container">
+                <table id="attendance-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Section</th>
+                            <th>Time In</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendance-body"></tbody>
+                </table>
+            </div>
 
         
-    <div class="attendance-section">
-
-        <div class="attendance-header">
-            <div class="name-section">
-            <h2>Hebrews Attendance</h2>
-            <p id="selected-date-label">Today's attendance records</p>
-        </div>
-
-        <span class="total-students" id="total-students">
-            Total: 0
-        </span>
-    </div>
-
-    <div class="table-container">
-        <table id="attendance-table">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Section</th>
-                    <th>Time In</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-
-            <tbody id="attendance-body"></tbody>
-        </table>
-    </div>
-
-    
-
-</div>
-
-    <div class="save">
-            <div>
-                <button onclick="saveBtn()" class="command-btn" title="Download Selected Day">
-                    <img src="icons/dowload.svg">
-                    <span class="btn-label">Day</span>
-                </button>
-            </div>
-
-            <div>
-                <button onclick="downloadMonthBtn()" class="command-btn month-dl-btn" title="Download Monthly Excel">
-                    <img src="icons/dowload.svg">
-                    <span class="btn-label">Month</span>
-                </button>
-            </div>
-
-            <div>
-                <button onclick="resetBtn()" class="command-btn" title="Reset Selected Day">
-                    <img src="icons/reset.svg">
-                </button>
-            </div>
-
 
         
-    </main>
 
-    
+        <div class="save">
+                <div>
+                    <button onclick="saveBtn()" class="command-btn" title="Download Selected Day">
+                        <img src="icons/dowload.svg">
+                        <span class="btn-label">Day</span>
+                    </button>
+                </div>
+
+                <div>
+                    <button onclick="downloadMonthBtn()" class="command-btn month-dl-btn" title="Download Monthly Excel">
+                        <img src="icons/dowload.svg">
+                        <span class="btn-label">Month</span>
+                    </button>
+                </div>
+
+                <div>
+                    <button onclick="resetBtn()" class="command-btn" title="Reset Selected Day">
+                        <img src="icons/reset.svg">
+                    </button>
+                </div>
+
+
+        </div>    
+        </main>
+
 </body>
 </html>
 
