@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:description" content="Attendance of Hebrews Student">
+    <meta property="og:image" content="https://vetssayainman.github.io/TRiple-I/element/SPCS.png">
+    <meta property="og:url" content="https://vetssayainman.github.io/TRiple-I/">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="element/SPCS.png" type="image/x-icon">
+    <title>Log In Attendance Record</title>
+    <script src="markLogin.js"></script>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <section>
+        <div class="login-box">
+            
+            <form onsubmit="verify(event)">
+
+
+                <div class="school">
+
+                    <img class="logo" src="element/SPCS.png" alt="School Logo">
+
+                    <div class="pangalan">
+                        <h1 id="spcs">
+                            <span>St. Paul Christian School</span>
+                        </h1>
+                    </div>
+
+                </div>
+
+                <h2>MARK ADMIN</h2>
+                <div class="input-box">
+                    <span class="icon"><img src="icons/user.svg" ></span>
+                    <input id="username" type="text" required></input>
+                    <label >Username</label>
+                </div>
+
+                <div class="input-box">
+                    <span class="icon"><img src="icons/password.svg" ></span>
+                    <input id="password" type="password" required maxlength="12"></input>
+                    <label >Password</label>
+                </div>
+
+                <button type="submit" >Log in</button>
+
+            </form>
+            
+        </div>
+    </section>
+
+    
+    
+</body>
+</html>

@@ -1,0 +1,24 @@
+body{
+    min-height: 100vh;
+    min-width: 100vw;
+    background: url(element/bg.jpg);
+    background-size: cover;
+    background-position: left;
+    backdrop-filter: blur(10px);
+    color: white;
+    display: grid;
+    grid-template-columns: auto 1fr;
+}
+
+
+
+.qr-section {   
+    background-color: transparent;
+    border: none;
+    color: gold;
+    font-weight: 500px;
+    font-size: 20px;
+    display: flex;
+    justify-content: center ;
+    align-items: center;
+}
