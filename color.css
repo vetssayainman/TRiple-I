@@ -20,7 +20,6 @@ body{
 }
 
 
-
 ul {
     list-style: none;
 }
@@ -82,7 +81,7 @@ a {
     padding: 5px 1rem;
     background-color: forestgreen;
     border-right: 2px solid grey;
-    overflow: scroll;
+    overflow: scroll;   
     scrollbar-width: none;
     overflow-x: hidden;
     overflow-y: scroll;
@@ -691,31 +690,108 @@ option {
     box-shadow: inset 0px 0px 2px #Ddd;
 }
 
-.frame{
+.frame {
     margin: 20px;
 }
 
-.imgframe{
+.imgframe {
     display: grid;
-    grid-template-columns:repeat(4, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 20px;
 }
 
-
-.litrato {
-    height: 150px;
-    object-fit: cover;
-
+/* CARD CONTAINER */
+.person {
+    perspective: 1000px;
+    height: 280px;
 }
 
-.person {
+.card {
+    width: 100%;
+    height: 100%;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+}
+
+/* FLIP EFFECT */
+.person:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* FRONT AND BACK */
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* FRONT */
+.card-front {
+    background: url(element/pokemon.jpg);
+    background-size: cover;
+    background-position: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-    gap: 5px;
-    animation: christmaslight 5s infinite;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    box-sizing: border-box;
 }
+
+.litrato {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card-front h3 {
+    font-size: 20px;
+    animation: christmaslight 2s infinite;
+    white-space: nowrap;
+
+
+}
+
+.card-front span {
+    font-size: 5px;
+    opacity: 0.8;
+}
+
+/* BACK */
+.card-back {
+    background: repeating-linear-gradient( blue,pink);
+    color: black;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    box-sizing: border-box;
+    padding: 10px;
+}
+
+.card-back h3 {
+    text-align: center;
+
+}
+
+
+.card-back p {
+    font-size: 10px;
+}
+
 
 @keyframes christmaslight{
     0%{
@@ -1244,7 +1320,13 @@ option {
     grid-template-columns:repeat(1, 1fr);
     gap: 20px;
 }
+    .card-front h3 {
+    font-size: 15px;
+    animation: christmaslight 2s infinite;
+    white-space: nowrap;
 
+
+}
 
     .litrato {
     height: 300px;
